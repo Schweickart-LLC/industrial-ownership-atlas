@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industrial Ownership Atlas | Schweickart</title><style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;margin:0;background:#f6f5ee;color:#122f42}
+header{background:#0e293b;color:white;border-bottom:4px solid #199886}
+nav,main{width:min(100% - 36px,1020px);margin:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+nav a{color:#e4fffc}nav strong,small{font:700 .8rem/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+main{padding:clamp(28px,5vw,65px) 0}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.03;letter-spacing:-.045em;margin:0 0 22px}
+p{max-width:72ch} textarea,select,input{display:block;font:1rem/1.6 ui-monospace,monospace;background:white;color:inherit;padding:12px;border:1px solid #789298;border-radius:4px;width:100%;margin:8px 0 16px}
+button,output{font:inherit;display:block;background:#0f3043;color:white;padding:14px 18px;border:0;border-radius:4px;font-weight:650}
+button{cursor:pointer;background:#00695f}button:hover{background:#0c504e}button:disabled{background:#566775;cursor:default}output{margin-top:24px}
+div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid #cbd8da}th{background:#e0ebe8}
+a,small{color:#00675e}label{font-weight:650}section{padding:clamp(14px,3vw,28px);background:white;margin:20px 0;border:1px solid #cad8d7;border-radius:6px}
+h2{font-size:1.35rem;margin:.4em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
+:focus-visible{outline:3px solid #ce7819;outline-offset:3px}
+</style>
+<header><nav><a href="https://davidschweickart.github.io/schweickartequipment/">← All projects</a><strong>Schweickart Media</strong></nav></header>
+<main><h1>Industrial Ownership Atlas</h1><strong>Who acquired this business?</strong><p>Search four transactions by buyer, business, or year. Each link opens company evidence. These transactions do not establish current ownership of individual plants or product lines.</p>
+<p><a href="https://davidschweickart.github.io/schweickartequipment/projects/industrial-acquisition-research/">Build a transaction brief →</a></p><label for="data">Search transactions</label>
+<input id="data" type="search" placeholder="Try Eaton">
+<button id="reset">Show all</button>
+<output aria-live="polite"></output><div><table></table></div>
+<script>
+function analyze(query){
+ const events=[
+  [
+    "2019",
+    "LORD Corporation",
+    "Parker Hannifin",
+    "https://investors.parker.com/news-events/press-releases/detail/91/parker-hannifin-completes-lord-acquisition"
+  ],
+  [
+    "2021",
+    "Eaton hydraulics business",
+    "Danfoss",
+    "https://www.eaton.com/us/en-us/company/news-insights/news-releases/2021/eaton-completes-sale-of-its-hydraulics-business-for--3-3-billion.html"
+  ],
+  [
+    "2022",
+    "Meggitt PLC",
+    "Parker Hannifin",
+    "https://investors.parker.com/news-events/press-releases/detail/15/parker-completes-acquisition-of-meggitt-plc"
+  ],
+  [
+    "2023",
+    "HydraForce",
+    "Bosch Rexroth",
+    "https://www.boschrexroth.com/en/ch/company/press/bosch-rexroth-completes-hydraforce-acquisition-15488.html"
+  ]
+];
+ const matches=events.filter(row=>row.slice(0,3).join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ return [matches.length+' of '+events.length+' acquisitions',['Year','Business acquired','Buyer','Source'],matches];
+}
+function run(input){return analyze(input)}
+const field=document.querySelector('#data'), original=field.value;
+function render(){
+ const table=document.querySelector('table'),out=document.querySelector('output');
+ table.replaceChildren();
+ try{
+   const [summary,head,rows]=run(field.value);
+   out.textContent=summary;
+   for(const row of [head,...rows]){
+     const tr=table.insertRow();
+     row.forEach((value,i)=>{
+       const cell=document.createElement(row===head?'th':'td');
+       tr.append(cell);
+       if(i===3 && row!==head){
+         const link=document.createElement('a');
+         link.href=value;
+         link.textContent='Evidence';
+         cell.append(link);
+       }else cell.textContent=value;
+     });
+   }
+ }catch(error){out.textContent=error.message;}
+}
+field.oninput=render;
+document.querySelector('#reset').onclick=()=>{field.value=original;render();};
+render();
+</script>
+</main></html>
