@@ -1,6 +1,10 @@
 # Industrial Ownership Atlas
 
-**[Run the live demo](https://davidschweickart.github.io/schweickartequipment/industrial-ownership-atlas/)** · [Browse all 23 projects](https://davidschweickart.github.io/schweickartequipment/)
+[American Industrial Intelligence](https://davidschweickart.github.io/schweickartequipment/intelligence/) — Compare manufacturing locations and trace acquisitions.
+
+Supporting example below.
+
+**[Run the live demo](https://davidschweickart.github.io/schweickartequipment/industrial-ownership-atlas/)** · [All applications and examples](https://davidschweickart.github.io/schweickartequipment/)
 
 Search completed industrial acquisitions by year, buyer or business.
 
